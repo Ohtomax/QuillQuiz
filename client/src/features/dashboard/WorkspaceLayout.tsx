@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
-  BookOpen,
   ChartNoAxesCombined,
   ChevronDown,
   ChevronRight,
@@ -17,6 +16,7 @@ import {
   Search,
   Settings,
 } from 'lucide-react';
+import quillQuizLogo from '@/assets/quillquiz-logo.png';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { logOut, authError } from '@/features/auth/auth.service';
@@ -222,9 +222,7 @@ export function WorkspaceLayout() {
             className="flex min-w-0 flex-1 items-center gap-2.5 font-bold tracking-tight"
             aria-label="QuillQuiz dashboard"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand text-white">
-              <BookOpen size={18} aria-hidden="true" />
-            </span>
+            <img src={quillQuizLogo} alt="" className="size-9 shrink-0 rounded-lg" />
             <span aria-hidden="true" className={collapsed ? 'md:hidden' : ''}>
               QuillQuiz
             </span>
@@ -316,6 +314,13 @@ export function WorkspaceLayout() {
           >
             <Menu size={19} />
           </button>
+          <Link
+            to="/dashboard"
+            className="shrink-0 md:hidden"
+            aria-label="QuillQuiz dashboard"
+          >
+            <img src={quillQuizLogo} alt="" className="size-9 rounded-lg" />
+          </Link>
           <button
             className="action hidden w-10 px-0 md:inline-flex"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}

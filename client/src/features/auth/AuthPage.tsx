@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import quillQuizLogo from '@/assets/quillquiz-logo.png';
 import { firebaseAuth } from '@/config/firebase';
 import * as authService from './auth.service';
 
@@ -49,7 +50,11 @@ function AuthForm({ mode, code }: { mode: string; code: string }) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
       <section className="surface w-full max-w-md p-6 sm:p-8">
-        <Link to="/" className="font-semibold text-teal-800 dark:text-teal-300">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 font-semibold text-teal-800 dark:text-teal-300"
+        >
+          <img src={quillQuizLogo} alt="" className="size-10 shrink-0 rounded-lg" />
           QuillQuiz
         </Link>
         <h1 className="mt-6 text-2xl font-semibold text-slate-900 dark:text-slate-100">
